@@ -1,0 +1,9 @@
+services:
+  portfolio-web:
+    ports:
+      - "127.0.0.1:8080:80"
+
+networks:
+  tunnel:
+    external: false
+    name: ${COMPOSE_PROJECT_NAME:-lifecycle-portfolio}-local

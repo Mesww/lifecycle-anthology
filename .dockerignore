@@ -1,0 +1,16 @@
+.git
+.codex
+.agents
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+test-results
+playwright-report
+coverage
+docs
+tests
+README.md

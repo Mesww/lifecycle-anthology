@@ -1,0 +1,24 @@
+# TC-002 · Container deployment validation
+
+Version 1.0 · READY · Architect validated
+
+Validate [FT-004](FT-004-deployment.md) and [FN-005](FN-005-deployment-contracts.md). Tester owns `docs/deployment-validation.md`; record actual commands, dates, versions, outcomes, meaningful response evidence and limitations. Do not modify application tests or dependencies for this infrastructure task.
+
+## Required local checks
+
+1. **Configuration contracts.** Render production configuration with a known test `TUNNEL_NETWORK`. Confirm project/service names, `restart: unless-stopped`, internal HTTP healthcheck, external network exact name and no published ports/tunnel/Nextcloud services. Render merged local config with `TUNNEL_NETWORK` naming an absent network. Confirm `external: false`, project-local network name and only the `127.0.0.1:8080` binding. Validate `.env.example` and context exclusions by inspection. Verify Compose parsing using the actual installed version.
+2. **Image build.** Run a real Docker image build, recording engine/Compose/base image and npm build outcomes. Confirm the build runs `npm ci` and the existing prerender pipeline. No source/dependency/SSR scratch artifact or nginx stock welcome page may be served from runtime. Verify nginx config syntax (`nginx -t`). Inspect runtime contents and verify Node/npm are unavailable. Missing prerequisite/network access failures must be recorded; do not fabricate a build success.
+3. **Local lifecycle independent of production network.** Verify the deliberately named production network is absent; do not create it. Start the local overlay with that value and a test project if isolation is needed. Wait for Docker health status `healthy`. Confirm localhost HTTP response, exact host binding from inspection, and locally managed network. Stop using the same Compose file set and ensure the managed test network is removed. Do not tear down unrelated running containers.
+4. **HTTP and content.** Request `/` and `/index.html`; expect 200 HTML containing the real Thai h1, project summaries and section anchors without executing JavaScript. Read the emitted HTML's actual asset paths and request its CSS, JS and `/theme-init.js`; confirm nonempty content and correct MIME types. Assert HTML/theme script `no-cache` and emitted assets one-year `immutable`. Request `/missing-page` and `/assets/missing.js`; both are 404 and the missing asset lacks immutable caching. Confirm no unresolved HTML metadata placeholders.
+5. **External network lifecycle.** Create a disposable test network and separate production-style Compose project with no host ports, using `TUNNEL_NETWORK` to point at it. Start and reach healthy. From a temporary peer container on that network request `http://portfolio-web:80`; expect 200 and the portfolio body. Confirm production inspect has no published host ports. Stop this test project; verify the external network remains, then explicitly remove only that disposable network. Check an absent external network produces startup failure (build the image first/use `--no-build` to isolate this check). Never alter the user's actual tunnel/Nextcloud network.
+6. **Documentation and diff review.** Verify exact commands match files, network discovery exposes no secrets, public host is only `wmes.site`, update command rebuilds after `git pull`, no VPS access or routing result is invented, and local stop uses the overlay. Verify production guide preserves existing tunnel/Nextcloud configuration, describes network attachment persistence, and avoids premature production teardown.
+
+Use existing cached images or the portfolio image for temporary peer requests when practical; avoid adding dependencies solely for tests. Tests that need daemon access may require the approved Docker escalation. Always clean up owned test containers/networks; record blockers or retained resources explicitly. Preserve useful build images/cache.
+
+## Operator checks requiring live access
+
+These checks remain pending without VPS/Cloudflare access: discover the real shared network; deploy on VPS; verify persistent tunnel membership and exact public-hostname origin; confirm DNS targets the existing tunnel; request `https://wmes.site` and verify the real portfolio/HTTPS; verify existing Nextcloud URL and other tunnel routes still work; run the documented manual update once appropriate. No new `www` route is required. Local peer DNS proves network mechanics only, not the real tunnel's live state.
+
+## Gate
+
+Tester reports pass/fail per required local check and lists pending operator checks. Reviewer independently compares implementation, examples and evidence to FT-004/FN-005. Critical/high findings block approval. Release verifies final production output after any fixes and reports a verified deployment package separately from a completed live rollout.

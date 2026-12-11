@@ -1,0 +1,19 @@
+name: lifecycle-portfolio
+
+services:
+  portfolio-web:
+    build: .
+    restart: unless-stopped
+    networks:
+      - tunnel
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+networks:
+  tunnel:
+    external: true
+    name: ${TUNNEL_NETWORK:-portfolio-tunnel}
