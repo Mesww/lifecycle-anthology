@@ -38,3 +38,22 @@ The production preview shows Flowcast with no project images at
 [390 × 844 in light mode](previews/flowcast-mobile.png). These are portfolio UI
 captures with reduced motion and system font fallback. They are excluded from
 the published assets.
+
+## Verification record · 2026-12-12
+
+Tested against main at `6ffcd16` with Node 24.22.3 and locked packages from
+`npm ci`. No dependency manifests changed.
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` and `npm run lint` | Passed |
+| `npm run build` | Client, SSR and static prerender passed. The HTML retains all four original disclosures and section links. No gallery fixtures were emitted. |
+| `npm run test:e2e` | 103 of 105 passed, including all 39 TC-003 cases across Chromium, Firefox and WebKit. Firefox TC-001.07 failed with programmatic focus and WebKit TC-001.03 exceeded 30 seconds. |
+| `npm run test:e2e -- --grep 'TC-001.07\|TC-001.03' --timeout=90000 --workers=2` | 6 of 6 passed. TC-001.07 now uses Tab and verifies focus, its visible backing and contrast on every contact link. TC-001.03 retained all assertions. |
+| Additional browser checks | Same-document Flowcast to UNORA history traversal passed on dev and preview with no hydration errors. A 360px touch check opened the viewer, selected a second image and dismissed the viewer. |
+
+The repeat build emitted the same client JS and CSS hashes as the full run.
+The cloud host required a writable Firefox profile and local WebKit shared
+libraries. Playwright's system library check was skipped after installing the
+libraries in the browser bundle and verifying a real WebKit page load. No
+changes to the repository's browser configuration were needed.

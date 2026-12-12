@@ -223,12 +223,15 @@ test.describe('TC-001 static site, semantics and responsive behavior', () => {
       await expect(first).toHaveAttribute('open', '')
 
       await page.evaluate((value) => { document.documentElement.dataset.theme = value }, theme)
+      // Use real keyboard navigation so :focus-visible applies in every engine.
+      await page.locator('.project-open').last().focus()
       for (const selector of ['.contact-email', '.contact-links a']) {
         const links = page.locator(selector)
         for (let index = 0; index < await links.count(); index++) {
           const focused = links.nth(index)
-          await focused.scrollIntoViewIfNeeded()
-          await focused.focus()
+          await page.keyboard.press('Tab')
+          await expect(focused).toBeFocused()
+          await expect(focused).not.toHaveCSS('box-shadow', 'none')
           const metrics = await focusOutlineContrast(page, selector, index)
           expect(metrics.outlineWidth).toBe('3px')
           expect(metrics.ratio, JSON.stringify(metrics)).toBeGreaterThanOrEqual(3)
