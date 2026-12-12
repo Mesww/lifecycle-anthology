@@ -14,7 +14,7 @@ export const projects: readonly Project[] = [
     version: 'v2.0',
     name: 'Flowcast',
     year: 2026,
-    description: 'เว็บแอปรวมศูนย์ข้อมูลการทำงาน ทั้งใบเสนอราคา ระบบ Ticket การติดตามงาน และข้อมูล VM หรือ Instance',
+    description: 'เว็บแอปรวมศูนย์ข้อมูลการทำงาน ทั้งใบเสนอราคา ระบบ Ticket การติดตามงาน และข้อมูลเครื่องเซิร์ฟเวอร์จาก VMware vSphere และ Tencent Cloud ไว้ในที่เดียว',
     technologies: ['Express.js', 'MariaDB', 'React', 'TypeScript', 'Tailwind CSS', 'GitHub CI/CD'],
     // href: 'https://example.com/projects/shelf',
   },

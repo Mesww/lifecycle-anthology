@@ -32,7 +32,7 @@ export function Hero(): React.JSX.Element {
           </a>
           <a
             className="button-secondary inline-flex items-center rounded-full border border-ink/20 px-6 py-3 font-semibold transition-colors hover:border-accent hover:text-accent focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent"
-            href={`mailto:${site.contact.email}`}
+            href={`#contact`}
           >
             {site.hero.secondary}
           </a>
