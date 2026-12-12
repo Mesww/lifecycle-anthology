@@ -214,3 +214,67 @@ html.theme-transitioning::view-transition-old(root) { z-index: 0; animation: non
 @media (prefers-reduced-motion: reduce) {
   html.theme-transitioning::view-transition-new(root) { animation: none !important; }
 }
+
+/* Keep the native disclosure and case study independently operable. */
+.project-open { display: none; }
+html.js .project-item { position: relative; }
+html.js .project-summary { padding-right: 10.5rem; }
+html.js .project-open, .project-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .35rem 1rem;
+  border: 1px solid var(--acc);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+html.js .project-open { position: absolute; right: .8rem; top: 1rem; }
+.project-close span { font-size: 1.25rem; line-height: 1; }
+html.js .project-open:hover, .project-close:hover { background: var(--ink); color: var(--bg); }
+.project-dialog {
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+  width: min(55rem, 94vw);
+  max-width: 100%;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--bg);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.project-dialog::backdrop { background: rgb(15 13 10 / 72%); }
+.case-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(.75rem, env(safe-area-inset-top)) var(--gutter) .75rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.case-body { padding: 2rem var(--gutter) max(1rem, env(safe-area-inset-bottom)); }
+#project-detail-title { font: 700 clamp(2.25rem, 6vw, 4rem)/1.1 var(--font-heading); letter-spacing: -.045em; }
+.case-category { margin-top: .5rem; color: var(--acc); font-size: 1.125rem; font-weight: 600; }
+.case-overview { margin-block: 1.5rem 2rem; font-size: 1.125rem; }
+.case-row { display: grid; grid-template-columns: 10rem 1fr; gap: 1.25rem; border-top: 1px solid var(--line); padding-block: 1.25rem; }
+.case-row h3 { font-weight: 700; }
+@media (max-width: 640px) {
+  html.js .project-summary { padding-right: .75rem; }
+  html.js .project-details { padding-bottom: 3.6rem; }
+  html.js .project-open { top: auto; bottom: .9rem; right: 1rem; }
+  .project-dialog { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .case-row { grid-template-columns: 1fr; gap: .4rem; }
+  .case-body { padding-top: 1.25rem; }
+}
+.case-row .project-chips { margin: 0; }

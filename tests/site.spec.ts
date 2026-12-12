@@ -2,8 +2,8 @@ import { expect, test, type Browser, type Page } from '@playwright/test'
 
 const preview = 'http://127.0.0.1:4177'
 const dev = 'http://127.0.0.1:5177'
-const heading = 'ผมสร้างเว็บแอปที่ใช้งานง่ายและดูแลต่อได้ยาวๆ'
-const expectedProjects = ['Shelf', 'Tide', 'Paperplane', 'เว็บไซต์วิสาหกิจชุมชน']
+const heading = 'พัฒนาเว็บแอปและระบบภายในองค์กรที่ใช้งานง่ายและดูแลต่อได้ในระยะยาว'
+const expectedProjects = ['Flowcast', 'UNORA', 'GEMS', 'FaceShutter']
 
 async function themedPage(browser: Browser, url: string, theme: 'light' | 'dark', javascriptEnabled = true) {
   const context = await browser.newContext({ colorScheme: theme, javaScriptEnabled: javascriptEnabled })
@@ -64,8 +64,8 @@ async function contrast(page: Page, selector: string) {
   })
 }
 
-async function focusOutlineContrast(page: Page, selector: string) {
-  return page.locator(selector).evaluate((element) => {
+async function focusOutlineContrast(page: Page, selector: string, index = 0) {
+  return page.locator(selector).nth(index).evaluate((element) => {
     const style = getComputedStyle(element)
     const backing = style.boxShadow.match(/rgba?\([^)]*\)/)?.[0]
     if (!backing) return { outlineWidth: style.outlineWidth, outlineColor: style.outlineColor, boxShadow: style.boxShadow, ratio: 0 }
@@ -112,6 +112,8 @@ test.describe('TC-001 static site, semantics and responsive behavior', () => {
       await expect(page.locator('.project-details').nth(1)).not.toHaveAttribute('open', '')
       await expect(page.locator('.theme-toggle')).toBeHidden()
       await expect(page.locator('.scroll-progress')).toBeHidden()
+      await expect(page.locator('.project-open')).toHaveCount(4)
+      await expect(page.locator('.project-open:visible')).toHaveCount(0)
       await expect(page.locator('.project-content').nth(1)).toBeHidden()
       const colors = await page.locator('html').evaluate((el) => ({ page: getComputedStyle(el).backgroundColor, text: getComputedStyle(el).color }))
       expect(colors.page).toBe(theme === 'dark' ? 'rgb(40, 40, 40)' : 'rgb(251, 241, 199)')
@@ -159,16 +161,16 @@ test.describe('TC-001 static site, semantics and responsive behavior', () => {
     await expect(page.locator('#skills h2')).toBeVisible()
     await expect(page.locator('#contact h2')).toBeVisible()
     await expect(page.locator('.status-grid')).toBeVisible()
-    await expect(page.locator('.contact-email')).toHaveAttribute('href', 'mailto:hello@example.com')
-    await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com')
-    await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com')
+    await expect(page.locator('.contact-email')).toHaveAttribute('href', 'mailto:khumnoiw.contact@gmail.com')
+    await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Mesww')
+    await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/worawut-khumnoi-3b806635b')
     await expect(page.locator('footer')).toContainText('© 2026 Worawut Khumnoi')
     expect(await page.title()).toBeTruthy()
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toBeTruthy()
     const projects = page.locator('.project-details')
     await expect(projects).toHaveCount(4)
     for (let index = 0; index < 4; index++) await expect(projects.nth(index).locator('.project-title')).toHaveText(expectedProjects[index])
-    await expect(page.locator('.project-year')).toHaveText(['2026', '2025', '2024', '2023'])
+    await expect(page.locator('.project-year')).toHaveText(['2026', '2026', '2025', '2025'])
   })
 
   for (const width of [1440, 1024, 761, 760, 360]) {
@@ -222,12 +224,15 @@ test.describe('TC-001 static site, semantics and responsive behavior', () => {
 
       await page.evaluate((value) => { document.documentElement.dataset.theme = value }, theme)
       for (const selector of ['.contact-email', '.contact-links a']) {
-        const focused = page.locator(selector).first()
-        await focused.scrollIntoViewIfNeeded()
-        await focused.focus()
-        const metrics = await focusOutlineContrast(page, selector)
-        expect(metrics.outlineWidth).toBe('3px')
-        expect(metrics.ratio, JSON.stringify(metrics)).toBeGreaterThanOrEqual(3)
+        const links = page.locator(selector)
+        for (let index = 0; index < await links.count(); index++) {
+          const focused = links.nth(index)
+          await focused.scrollIntoViewIfNeeded()
+          await focused.focus()
+          const metrics = await focusOutlineContrast(page, selector, index)
+          expect(metrics.outlineWidth).toBe('3px')
+          expect(metrics.ratio, JSON.stringify(metrics)).toBeGreaterThanOrEqual(3)
+        }
       }
     }
   })

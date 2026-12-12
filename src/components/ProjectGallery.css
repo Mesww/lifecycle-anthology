@@ -1,0 +1,37 @@
+.project-gallery { display: grid; gap: .85rem; margin-bottom: 1.5rem; }
+.project-gallery-frame { position: relative; display: grid; min-height: 12rem; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: .75rem; background: var(--bg); }
+.project-gallery-figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: 0; margin: 0; place-items: center; }
+.project-image-figure { display: grid; width: 100%; height: 100%; min-height: 0; margin: 0; place-items: center; }
+.project-gallery-preview { width: 100%; height: auto; max-height: 100%; min-height: 0; object-fit: contain; visibility: hidden; }
+.project-gallery-preview.is-loaded { visibility: visible; }
+.project-gallery-caption { width: 100%; padding: .35rem .7rem; background: var(--surface); color: var(--ink); font-size: .85rem; text-align: center; }
+.project-gallery-status { position: absolute; inset: 50% auto auto 50%; max-width: calc(100% - 1rem); margin: 0; padding: .45rem .7rem; transform: translate(-50%, -50%); border-radius: .35rem; background: var(--surface); color: var(--ink); text-align: center; }
+.project-gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.project-gallery-position { color: var(--ink); font-size: .9rem; }
+.project-gallery-thumbnails { display: flex; flex-wrap: wrap; gap: .55rem; }
+.project-gallery-thumbnail { position: relative; width: 5.5rem; height: 3.5rem; padding: .15rem; overflow: hidden; border: 2px solid var(--line); border-radius: .45rem; background: var(--surface); cursor: pointer; }
+.project-gallery-thumbnail[aria-pressed="true"] { border-color: var(--acc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 22%, transparent); }
+.project-gallery-thumbnail[aria-pressed="true"]::after { position: absolute; right: .12rem; bottom: .08rem; padding: 0 .22rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: .65rem; font-weight: 700; line-height: 1.2; content: "✓"; }
+.project-gallery-thumbnail-frame { position: relative; display: grid; width: 100%; height: 100%; place-items: center; overflow: hidden; color: var(--ink); font-size: .7rem; }
+.project-gallery-thumbnail-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.project-gallery-thumbnail-frame img.is-loaded { visibility: visible; }
+.project-gallery-thumbnail-placeholder { z-index: 1; }
+.project-gallery-controls button, .project-gallery-enlarge, .project-image-dialog button { min-height: 44px; width: fit-content; padding: .4rem .65rem; font-size: .9rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); color: var(--ink); cursor: pointer; }
+.project-gallery-enlarge:disabled { cursor: not-allowed; opacity: .65; }
+.project-image-dialog { margin: auto; width: min(94vw, 72rem); max-width: none; max-height: calc(100dvh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); padding: 1rem; overflow: auto; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); color: var(--ink); }
+.project-image-dialog::backdrop { background: rgb(0 0 0 / .78); }
+.project-image-viewer { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .75rem; min-height: min(70vh, 40rem); }
+.project-image-close { grid-column: 1 / -1; justify-self: end; }
+.project-image-nav { display: flex; width: 100%; justify-content: space-between; gap: .75rem; }
+.project-image-figure { grid-column: 1 / -1; gap: .65rem; margin: auto; }
+.project-image-large { display: block; max-width: 100%; max-height: calc(100dvh - 11rem); object-fit: contain; }
+.project-image-figure figcaption { color: var(--ink); text-align: center; }
+.project-gallery button:focus-visible, .project-image-dialog button:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+@media (max-width: 420px) {
+  .project-gallery-frame { min-height: 9rem; }
+  .project-image-dialog { width: calc(100vw - 1rem); padding: .6rem; }
+  .project-image-viewer { min-height: 55vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery *, .project-image-dialog * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
