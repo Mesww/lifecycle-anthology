@@ -2,6 +2,7 @@ name: lifecycle-portfolio
 
 services:
   portfolio-web:
+    image: ${IMAGE_NAME:-lifecycle-portfolio-web}:${IMAGE_TAG:-latest}
     build: .
     restart: unless-stopped
     networks:
